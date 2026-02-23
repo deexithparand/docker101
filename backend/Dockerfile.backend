@@ -1,0 +1,12 @@
+FROM node:lts-alpine3.22
+
+WORKDIR /usr/src/app
+
+ENV PORT=4500
+
+ADD index.js .
+ADD message.txt /data/message.txt
+
+VOLUME [ "/data" ]
+
+ENTRYPOINT [ "node", "index.js" ]
